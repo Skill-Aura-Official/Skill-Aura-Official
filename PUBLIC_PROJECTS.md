@@ -1,6 +1,6 @@
 # Complete public project directory
 
-Reconciled 02 Dec 2026, 09:31 UTC. Every discovered public repository appears below, including repositories with no attributable activity found.
+Reconciled 03 Dec 2026, 11:59 UTC. Every discovered public repository appears below, including repositories with no attributable activity found.
 
 ## Owned projects
 
@@ -129,15 +129,15 @@ Account-linked commits **4** · PRs opened **1** · Issues opened **0** · Revie
 
 | Month | Public commits | Private commits |
 |---|---:|---:|
-| 2026-12 | 0 | ≥4 |
-| 2026-11 | 63 | ≥89 |
-| 2026-10 | 12 | ≥42 |
-| 2026-09 | 3 | ≥136 |
-| 2026-08 | 0 | ≥38 |
-| 2026-07 | 0 | ≥28 |
-| 2026-06 | 0 | ≥95 |
-| 2026-05 | 52 | ≥45 |
-| 2026-04 | 9 | ≥46 |
-| 2026-03 | 73 | ≥30 |
-| 2025-12 | 0 | ≥5 |
-| 2025-07 | 3 | Unknown |
+| 2026-12 | 0 | 5 |
+| 2026-11 | 63 | 89 |
+| 2026-10 | 12 | 42 |
+| 2026-09 | 3 | 136 |
+| 2026-08 | 0 | 38 |
+| 2026-07 | 0 | 28 |
+| 2026-06 | 0 | 95 |
+| 2026-05 | 52 | 45 |
+| 2026-04 | 9 | 46 |
+| 2026-03 | 73 | 30 |
+| 2025-12 | 0 | 5 |
+| 2025-07 | 3 | 0 |
