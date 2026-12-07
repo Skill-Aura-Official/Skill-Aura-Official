@@ -1,6 +1,6 @@
 # Complete public project directory
 
-Reconciled 04 Dec 2026, 23:29 UTC. Every discovered public repository appears below, including repositories with no attributable activity found.
+Reconciled 07 Dec 2026, 09:55 UTC. Every discovered public repository appears below, including repositories with no attributable activity found.
 
 ## Owned projects
 
@@ -12,15 +12,6 @@ Python · 0 stars · 0 forks
 owned. 2026-05-28 to 2026-11-07.
 
 Account-linked commits **8** · PRs opened **1** · Issues opened **0** · Reviews submitted **0** · Issue / PR comments **0** · Review comments **0** · Releases **0** · Discussions **0**
-
-### [Skill-Aura-Official/ANPR](https://github.com/Skill-Aura-Official/ANPR)
-
-Vehicle-observation and plate-review prototype with image evidence and alerts.
-0 stars · 0 forks
-
-owned. No attributable activity found.
-
-Account-linked commits **0** · PRs opened **0** · Issues opened **0** · Reviews submitted **0** · Issue / PR comments **0** · Review comments **0** · Releases **0** · Discussions **0**
 
 ### [Skill-Aura-Official/EmpireRPG_Bot](https://github.com/Skill-Aura-Official/EmpireRPG_Bot)
 
@@ -96,15 +87,6 @@ organization contributor. 2026-11-07 to 2026-11-10.
 
 Account-linked commits **6** · PRs opened **2** · Issues opened **0** · Reviews submitted **0** · Issue / PR comments **0** · Review comments **0** · Releases **0** · Discussions **0**
 
-### [Evisionindia/EVMS-website](https://github.com/Evisionindia/EVMS-website)
-
-E-VMS product website, download information and enquiry workflows.
-HTML · 0 stars · 0 forks
-
-organization contributor. 2026-09-28 to 2026-11-13.
-
-Account-linked commits **13** · PRs opened **1** · Issues opened **0** · Reviews submitted **0** · Issue / PR comments **0** · Review comments **0** · Releases **2** · Discussions **0**
-
 ## Forks and collaborations
 
 ### [SIYA1104/Hoo-Bank](https://github.com/SIYA1104/Hoo-Bank)
@@ -129,10 +111,10 @@ Account-linked commits **4** · PRs opened **1** · Issues opened **0** · Revie
 
 | Month | Public commits | Private commits |
 |---|---:|---:|
-| 2026-12 | 0 | 5 |
-| 2026-11 | 63 | 89 |
-| 2026-10 | 12 | 42 |
-| 2026-09 | 3 | 136 |
+| 2026-12 | 0 | 49 |
+| 2026-11 | 56 | 96 |
+| 2026-10 | 9 | 45 |
+| 2026-09 | 0 | 139 |
 | 2026-08 | 0 | 38 |
 | 2026-07 | 0 | 28 |
 | 2026-06 | 0 | 95 |

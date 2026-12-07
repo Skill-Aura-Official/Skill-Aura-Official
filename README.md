@@ -6,7 +6,7 @@ Hi, I’m Jatin. I build web applications, AI interfaces, community bots and aut
 
 At E-Vision India, I contribute to team-owned products for video management, plate recognition and AI-assisted investigations. I enjoy connecting the interface to what happens behind it: the data, permissions and integrations that make a workflow useful. This profile brings together my personal projects and contributions, with ownership and team credits kept visible.
 
-**Explore the portfolio** · 13 approved project stories · 13 public repository entries
+**Explore the portfolio** · 13 approved project stories · 11 public repository entries
 
 [Public projects](#complete-public-projects) · [Closed-source work](#private--closed-source-projects) · [Technologies](#technologies) · [Activity](#personal-engineering-history)
 
@@ -99,11 +99,9 @@ Development contributions across personal, team and customer work. Repositories 
 
 Every public repository in the current inventory is linked below, including forks and collaborations. Repository ownership does not imply sole authorship. Detailed commit counts stay in the [activity index](PUBLIC_PROJECTS.md).
 
-<details><summary><strong>Owned projects</strong> · 9 repositories</summary>
+<details><summary><strong>Owned projects</strong> · 8 repositories</summary>
 
 <a href="https://github.com/Skill-Aura-Official/Anisha"><picture><source media="(max-width: 600px)" srcset="assets/cards/public-1252388396-mobile.svg"><img src="assets/cards/public-1252388396.svg" alt="Skill-Aura-Official/Anisha. Telegram music bot with group-call media playback and queue controls." width="100%"></picture></a>
-
-<a href="https://github.com/Skill-Aura-Official/ANPR"><picture><source media="(max-width: 600px)" srcset="assets/cards/public-1445197210-mobile.svg"><img src="assets/cards/public-1445197210.svg" alt="Skill-Aura-Official/ANPR. Vehicle-observation and plate-review prototype with image evidence and alerts." width="100%"></picture></a>
 
 <a href="https://github.com/Skill-Aura-Official/EmpireRPG_Bot"><picture><source media="(max-width: 600px)" srcset="assets/cards/public-1262964047-mobile.svg"><img src="assets/cards/public-1262964047.svg" alt="Skill-Aura-Official/EmpireRPG_Bot. A text-based empire-building RPG bot for Telegram communities." width="100%"></picture></a>
 
@@ -121,11 +119,9 @@ Every public repository in the current inventory is linked below, including fork
 
 </details>
 
-<details><summary><strong>Organization and professional work</strong> · 2 repositories</summary>
+<details><summary><strong>Organization and professional work</strong> · 1 repositories</summary>
 
 <a href="https://github.com/Evisionindia/.github"><picture><source media="(max-width: 600px)" srcset="assets/cards/public-1449209135-mobile.svg"><img src="assets/cards/public-1449209135.svg" alt="Evisionindia/.github. E-Vision India’s company profile, product portfolio and service information." width="100%"></picture></a>
-
-<a href="https://github.com/Evisionindia/EVMS-website"><picture><source media="(max-width: 600px)" srcset="assets/cards/public-1392148707-mobile.svg"><img src="assets/cards/public-1392148707.svg" alt="Evisionindia/EVMS-website. E-VMS product website, download information and enquiry workflows." width="100%"></picture></a>
 
 </details>
 
@@ -170,7 +166,7 @@ Technologies verified in project source and configuration across my portfolio.
 
 ## Personal engineering history
 
-Snapshot 04 Dec 2026, 23:29 UTC. Coverage **PARTIAL**. Private coverage **Partial**.
+Snapshot 07 Dec 2026, 09:55 UTC. Coverage **PARTIAL**. Private coverage **Partial**.
 
 These are recorded GitHub events across retrievable history, not a measure of all development work. Project contributions above also include work confirmed by me that is not linked to my GitHub account in commit metadata.
 
@@ -182,14 +178,14 @@ These are recorded GitHub events across retrievable history, not a measure of al
 
 | My activity | Public | Private |
 |---|---:|---:|
-| Repositories with activity | 11 | 15 |
-| Commits | 215 | 559 |
-| PRs opened | 12 | 9 |
+| Repositories with activity | 10 | 18 |
+| Commits | 202 | 616 |
+| PRs opened | 11 | 10 |
 | Issues opened | 0 | 0 |
 | Reviews submitted | 0 | 0 |
 | Issue / PR comments | 0 | 0 |
 | Review comments | 0 | 0 |
-| Releases | 2 | 7 |
+| Releases | 0 | 9 |
 | Discussions | 0 | 0 |
 
 </details>
@@ -204,13 +200,13 @@ These are recorded GitHub events across retrievable history, not a measure of al
 
 | My activity | Public | Private |
 |---|---:|---:|
-| Commits | 212 | 554 |
-| PRs opened | 12 | 9 |
+| Commits | 199 | 611 |
+| PRs opened | 11 | 10 |
 | Issues opened | 0 | 0 |
 | Reviews submitted | 0 | 0 |
 | Issue / PR comments | 0 | 0 |
 | Review comments | 0 | 0 |
-| Releases | 2 | 7 |
+| Releases | 0 | 9 |
 | Discussions | 0 | 0 |
 
 </details>
