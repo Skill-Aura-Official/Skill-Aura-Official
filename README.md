@@ -163,12 +163,10 @@ Technologies verified in project source and configuration across my portfolio.
 **🧪 Development & Testing**<br>
 `ESLint` `Git` `Node.js test runner` `npm` `pip` `Playwright` `pytest` `Python unittest` `Testing Library` `Vitest`
 
-Some repository evidence is unavailable. Previously verified technologies remain listed.
-
 
 ## Personal engineering history
 
-Snapshot 08 Dec 2026, 20:56 UTC. Coverage **PARTIAL**. Private coverage **Partial**.
+Snapshot 09 Dec 2026, 05:33 UTC. Coverage **PARTIAL**. Private coverage **Partial**.
 
 These are recorded GitHub events across retrievable history, not a measure of all development work. Project contributions above also include work confirmed by me that is not linked to my GitHub account in commit metadata.
 
@@ -181,14 +179,14 @@ These are recorded GitHub events across retrievable history, not a measure of al
 | My activity | Public | Private |
 |---|---:|---:|
 | Repositories with activity | 10 | 18 |
-| Commits | 202 | ≥619 |
-| PRs opened | 11 | ≥10 |
-| Issues opened | 0 | Unknown |
-| Reviews submitted | 0 | Unknown |
-| Issue / PR comments | 0 | Unknown |
-| Review comments | 0 | Unknown |
-| Releases | 0 | ≥9 |
-| Discussions | 0 | Unknown |
+| Commits | 202 | 619 |
+| PRs opened | 11 | 10 |
+| Issues opened | 0 | 0 |
+| Reviews submitted | 0 | 0 |
+| Issue / PR comments | 0 | 0 |
+| Review comments | 0 | 0 |
+| Releases | 0 | 9 |
+| Discussions | 0 | 0 |
 
 </details>
 
@@ -202,14 +200,14 @@ These are recorded GitHub events across retrievable history, not a measure of al
 
 | My activity | Public | Private |
 |---|---:|---:|
-| Commits | 199 | ≥614 |
-| PRs opened | 11 | ≥10 |
-| Issues opened | 0 | Unknown |
-| Reviews submitted | 0 | Unknown |
-| Issue / PR comments | 0 | Unknown |
-| Review comments | 0 | Unknown |
-| Releases | 0 | ≥9 |
-| Discussions | 0 | Unknown |
+| Commits | 199 | 614 |
+| PRs opened | 11 | 10 |
+| Issues opened | 0 | 0 |
+| Reviews submitted | 0 | 0 |
+| Issue / PR comments | 0 | 0 |
+| Review comments | 0 | 0 |
+| Releases | 0 | 9 |
+| Discussions | 0 | 0 |
 
 </details>
 
@@ -217,14 +215,14 @@ These are recorded GitHub events across retrievable history, not a measure of al
 
 | My activity | Public | Private |
 |---|---:|---:|
-| Commits | 3 | ≥5 |
-| PRs opened | 0 | Unknown |
-| Issues opened | 0 | Unknown |
-| Reviews submitted | 0 | Unknown |
-| Issue / PR comments | 0 | Unknown |
-| Review comments | 0 | Unknown |
-| Releases | 0 | Unknown |
-| Discussions | 0 | Unknown |
+| Commits | 3 | 5 |
+| PRs opened | 0 | 0 |
+| Issues opened | 0 | 0 |
+| Reviews submitted | 0 | 0 |
+| Issue / PR comments | 0 | 0 |
+| Review comments | 0 | 0 |
+| Releases | 0 | 0 |
+| Discussions | 0 | 0 |
 
 </details>
 
