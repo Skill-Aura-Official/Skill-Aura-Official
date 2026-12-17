@@ -146,7 +146,7 @@ Technologies verified in project source and configuration across my portfolio.
 `Bootstrap` `Framer Motion` `Lucide` `Next.js` `Radix UI` `React` `React Hook Form` `React Icons` `React Router` `Recharts` `Tailwind CSS` `TanStack Query` `Three.js` `Vite` `Zustand`
 
 **🔌 Backend & APIs**<br>
-`aiohttp` `Axios` `bcrypt` `Beautiful Soup` `Celery` `Express` `FastAPI` `Fastify` `Helmet` `HTTPX` `JWT` `Node.js` `OAuth` `OpenAPI` `Pydantic` `Python Cryptography` `Requests` `REST APIs` `Telegram Bot API` `Uvicorn` `WebSockets` `Zod`
+`aiohttp` `Axios` `bcrypt` `Beautiful Soup` `Celery` `Django` `Express` `FastAPI` `Fastify` `Helmet` `HTTPX` `JWT` `Node.js` `OAuth` `OpenAPI` `Pydantic` `Python Cryptography` `Requests` `REST APIs` `Telegram Bot API` `Uvicorn` `WebSockets` `Zod`
 
 **🗄️ Databases & Storage**<br>
 `Alembic` `Drizzle ORM` `Firebase` `Microsoft Excel` `MongoDB` `MySQL` `PostgreSQL` `Redis` `SQLAlchemy` `SQLite` `Supabase`
@@ -158,7 +158,7 @@ Technologies verified in project source and configuration across my portfolio.
 `FFmpeg` `HLS` `MediaMTX` `ONVIF` `OpenCV` `RTSP` `WebRTC`
 
 **📦 Infrastructure & Delivery**<br>
-`Docker` `Docker Compose` `GitHub Actions` `Nginx` `SSH` `systemd`
+`Docker` `Docker Compose` `GitHub Actions` `Nginx` `SSH` `systemd` `Tailscale`
 
 **🧪 Development & Testing**<br>
 `ESLint` `Git` `Node.js test runner` `npm` `pip` `Playwright` `pytest` `Python unittest` `Testing Library` `Vitest`
@@ -166,7 +166,7 @@ Technologies verified in project source and configuration across my portfolio.
 
 ## Personal engineering history
 
-Snapshot 16 Dec 2026, 18:51 UTC. Coverage **PARTIAL**. Private coverage **Partial**.
+Snapshot 17 Dec 2026, 06:41 UTC. Coverage **PARTIAL**. Private coverage **Partial**.
 
 These are recorded GitHub events across retrievable history, not a measure of all development work. Project contributions above also include work confirmed by me that is not linked to my GitHub account in commit metadata.
 
@@ -179,7 +179,7 @@ These are recorded GitHub events across retrievable history, not a measure of al
 | My activity | Public | Private |
 |---|---:|---:|
 | Repositories with activity | 10 | 18 |
-| Commits | 202 | 655 |
+| Commits | 202 | 659 |
 | PRs opened | 11 | 10 |
 | Issues opened | 0 | 0 |
 | Reviews submitted | 0 | 0 |
@@ -200,7 +200,7 @@ These are recorded GitHub events across retrievable history, not a measure of al
 
 | My activity | Public | Private |
 |---|---:|---:|
-| Commits | 199 | 650 |
+| Commits | 199 | 654 |
 | PRs opened | 11 | 10 |
 | Issues opened | 0 | 0 |
 | Reviews submitted | 0 | 0 |
