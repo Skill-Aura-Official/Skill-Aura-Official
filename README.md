@@ -140,7 +140,7 @@ Every public repository in the current inventory is linked below, including fork
 Technologies verified in project source and configuration across my portfolio.
 
 **💻 Languages**<br>
-`Batchfile` `CSS` `Go` `HTML` `JavaScript` `PHP` `PowerShell` `Python` `Shell` `SQL` `TypeScript`
+`Batchfile` `CSS` `Go` `HTML` `Java` `JavaScript` `PHP` `PowerShell` `Python` `Shell` `SQL` `TypeScript`
 
 **🎨 Frontend & UI**<br>
 `Bootstrap` `Framer Motion` `Lucide` `Next.js` `Radix UI` `React` `React Hook Form` `React Icons` `React Router` `Recharts` `Tailwind CSS` `TanStack Query` `Three.js` `Vite` `Zustand`
@@ -166,7 +166,7 @@ Technologies verified in project source and configuration across my portfolio.
 
 ## Personal engineering history
 
-Snapshot 21 Dec 2026, 07:25 UTC. Coverage **PARTIAL**. Private coverage **Partial**.
+Snapshot 23 Dec 2026, 10:51 UTC. Coverage **PARTIAL**. Private coverage **Partial**.
 
 These are recorded GitHub events across retrievable history, not a measure of all development work. Project contributions above also include work confirmed by me that is not linked to my GitHub account in commit metadata.
 
