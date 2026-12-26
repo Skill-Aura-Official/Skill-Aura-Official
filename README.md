@@ -166,7 +166,7 @@ Technologies verified in project source and configuration across my portfolio.
 
 ## Personal engineering history
 
-Snapshot 24 Dec 2026, 09:29 UTC. Coverage **PARTIAL**. Private coverage **Partial**.
+Snapshot 26 Dec 2026, 07:51 UTC. Coverage **PARTIAL**. Private coverage **Partial**.
 
 These are recorded GitHub events across retrievable history, not a measure of all development work. Project contributions above also include work confirmed by me that is not linked to my GitHub account in commit metadata.
 
@@ -178,8 +178,8 @@ These are recorded GitHub events across retrievable history, not a measure of al
 
 | My activity | Public | Private |
 |---|---:|---:|
-| Repositories with activity | 10 | 18 |
-| Commits | 202 | 664 |
+| Repositories with activity | 10 | 19 |
+| Commits | 202 | 724 |
 | PRs opened | 11 | 10 |
 | Issues opened | 0 | 0 |
 | Reviews submitted | 0 | 0 |
@@ -200,7 +200,7 @@ These are recorded GitHub events across retrievable history, not a measure of al
 
 | My activity | Public | Private |
 |---|---:|---:|
-| Commits | 199 | 659 |
+| Commits | 199 | 719 |
 | PRs opened | 11 | 10 |
 | Issues opened | 0 | 0 |
 | Reviews submitted | 0 | 0 |
