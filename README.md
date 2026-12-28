@@ -163,10 +163,12 @@ Technologies verified in project source and configuration across my portfolio.
 **🧪 Development & Testing**<br>
 `ESLint` `Git` `Node.js test runner` `npm` `pip` `Playwright` `pytest` `Python unittest` `Testing Library` `Vitest`
 
+Some repository evidence is unavailable. Previously verified technologies remain listed.
+
 
 ## Personal engineering history
 
-Snapshot 27 Dec 2026, 15:43 UTC. Coverage **PARTIAL**. Private coverage **Partial**.
+Snapshot 28 Dec 2026, 05:59 UTC. Coverage **PARTIAL**. Private coverage **Partial**.
 
 These are recorded GitHub events across retrievable history, not a measure of all development work. Project contributions above also include work confirmed by me that is not linked to my GitHub account in commit metadata.
 
@@ -178,8 +180,8 @@ These are recorded GitHub events across retrievable history, not a measure of al
 
 | My activity | Public | Private |
 |---|---:|---:|
-| Repositories with activity | 10 | 19 |
-| Commits | 202 | 731 |
+| Repositories with activity | 10 | 20 |
+| Commits | 202 | 736 |
 | PRs opened | 11 | 10 |
 | Issues opened | 0 | 0 |
 | Reviews submitted | 0 | 0 |
@@ -200,7 +202,7 @@ These are recorded GitHub events across retrievable history, not a measure of al
 
 | My activity | Public | Private |
 |---|---:|---:|
-| Commits | 199 | 726 |
+| Commits | 199 | 731 |
 | PRs opened | 11 | 10 |
 | Issues opened | 0 | 0 |
 | Reviews submitted | 0 | 0 |
