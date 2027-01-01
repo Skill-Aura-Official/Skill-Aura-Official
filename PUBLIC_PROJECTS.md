@@ -1,35 +1,14 @@
 # Complete public project directory
 
-Reconciled 01 Jan 2027, 07:19 UTC. Every discovered public repository appears below, including repositories with no attributable activity found.
+Activity recorded 01 Jan 2027, 07:19 UTC. Links to newly private repositories have been removed. Counts reflect visibility at the time of that snapshot.
+
+## New libraries
+
+- [buggu-queue](https://github.com/Skill-Aura-Official/buggu-queue)
+- [ssb-antiflood](https://github.com/Skill-Aura-Official/ssb-antiflood)
+- [nyther-notes](https://github.com/Skill-Aura-Official/nyther-notes)
 
 ## Owned projects
-
-### [Skill-Aura-Official/Anisha](https://github.com/Skill-Aura-Official/Anisha)
-
-Telegram music bot with group-call media playback and queue controls.
-Python · 0 stars · 0 forks
-
-owned. 2026-05-28 to 2026-11-07.
-
-Account-linked commits **8** · PRs opened **1** · Issues opened **0** · Reviews submitted **0** · Issue / PR comments **0** · Review comments **0** · Releases **0** · Discussions **0**
-
-### [Skill-Aura-Official/EmpireRPG_Bot](https://github.com/Skill-Aura-Official/EmpireRPG_Bot)
-
-A text-based empire-building RPG bot for Telegram communities.
-Python · 0 stars · 0 forks
-
-owned. 2026-05-15 to 2026-11-07.
-
-Account-linked commits **22** · PRs opened **1** · Issues opened **0** · Reviews submitted **0** · Issue / PR comments **0** · Review comments **0** · Releases **0** · Discussions **0**
-
-### [Skill-Aura-Official/Innovathon-Public](https://github.com/Skill-Aura-Official/Innovathon-Public)
-
-SkillAura’s hackathon platform: teams, submissions, judging and leaderboards.
-JavaScript · 0 stars · 0 forks
-
-owned. 2026-04-26 to 2026-11-10.
-
-Account-linked commits **13** · PRs opened **1** · Issues opened **0** · Reviews submitted **0** · Issue / PR comments **0** · Review comments **0** · Releases **0** · Discussions **0**
 
 ### [Skill-Aura-Official/Shivratri](https://github.com/Skill-Aura-Official/Shivratri)
 

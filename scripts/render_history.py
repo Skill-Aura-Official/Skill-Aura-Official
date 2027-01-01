@@ -6,6 +6,7 @@ import json
 import re
 import textwrap
 from html import escape
+e = escape
 from pathlib import Path
 
 from technologies import public_rows
@@ -30,8 +31,8 @@ CLOSED_SOURCE = (
     ("E-VMS", "E-Vision India’s video-management product. I contribute to camera, recording, playback and operator workflows.", "E-Vision India", "https://github.com/Evisionindia/EVMS-website"),
     ("CAAMOO", "A conversational CCTV investigation application. Ishika leads CAAMOO and its training work. I contribute to the web and investigation interface.", "E-Vision India", None),
     ("ANPR", "A plate-recognition application for reviewing vehicle observations. I contribute to plate review, evidence and integration workflows.", "Personal repository and E-Vision integration", "https://github.com/Skill-Aura-Official/ANPR"),
-    ("Innovathon", "SkillAura’s hackathon platform. I worked on the event web experience.", "SkillAura", "https://github.com/Skill-Aura-Official/Innovathon-Public"),
-    ("Age of Telegram · Empire RPG", "A text-based RPG bot for Telegram groups. I contributed to its bot code.", "Personal repository for a community game", "https://github.com/Skill-Aura-Official/EmpireRPG_Bot"),
+    ("Innovathon", "SkillAura’s hackathon platform. I worked on the event web experience.", "SkillAura", None),
+    ("Age of Telegram · Empire RPG", "A text-based RPG bot for Telegram groups. I contributed to its bot code.", "Personal repository for a community game", None),
     ("Aurora Ink Genie", "I contributed to the React web prototype and iterated on its interface.", "Personal repository", None),
     ("Beauty and wellness website", "I contributed to a service catalogue, campaign pages and administration workflows for a beauty and wellness website.", "Customer project contribution", None),
     ("Nyther", "I contributed to a Telegram automation project with userbot deployment and management workflows.", "The Sovereign Brotherhood community", None),
@@ -49,10 +50,7 @@ PORTFOLIO_GROUPS = (
 PUBLIC_SUMMARIES = {
     "Evisionindia/.github": "E-Vision India’s company profile, product portfolio and service information.",
     "Evisionindia/EVMS-website": "E-VMS product website, download information and enquiry workflows.",
-    "Skill-Aura-Official/Anisha": "Telegram music bot with group-call media playback and queue controls.",
     "Skill-Aura-Official/ANPR": "Vehicle-observation and plate-review prototype with image evidence and alerts.",
-    "Skill-Aura-Official/EmpireRPG_Bot": "A text-based empire-building RPG bot for Telegram communities.",
-    "Skill-Aura-Official/Innovathon-Public": "SkillAura’s hackathon platform: teams, submissions, judging and leaderboards.",
     "Skill-Aura-Official/Shivratri": "A Python sketch-animation project using a Shiva illustration.",
     "Skill-Aura-Official/Skill-Aura-Official": "My portfolio, approved project contributions and GitHub activity reporting.",
     "Skill-Aura-Official/SkillAura-Pathfinder": "A career-development frontend with onboarding, quests, skill trees and progress views.",
@@ -105,6 +103,8 @@ def safe(value):
 
 
 def summarize(data):
+    if any(type(repo.get("private")) is not bool for repo in data["repositories"]):
+        raise ValueError("Repository visibility missing or ambiguous")
     repos = {str(repo["id"]): repo for repo in data["repositories"]}
     events = {}
     for record in data["records"]:
@@ -130,7 +130,7 @@ def summarize(data):
     return repos, totals, years, worked
 
 
-def render(data):
+def render_pages(data):
     if data["account"].casefold() != ACCOUNT.casefold():
         raise ValueError("Unexpected account")
     repos, totals, years, worked = summarize(data)
@@ -138,20 +138,7 @@ def render(data):
     coverage = data["coverage"]
     private_available = any(repo["private"] and repo["scanned"] for repo in repos.values())
     private_status = "Partial" if private_available else "Unavailable"
-    lines = [
-        '<picture><source media="(max-width: 600px)" srcset="assets/hero-mobile.svg"><img src="assets/hero.svg" alt="SkillAura — software products, web platforms and automation" width="100%"></picture>', "",
-        "# " + HEADLINE, "",
-        INTRODUCTION, "",
-        f"**Explore the portfolio** · {len(CLOSED_SOURCE)} approved project stories · {sum(not r['private'] for r in repos.values())} public repository entries", "",
-        "[Public projects](#complete-public-projects) · [Closed-source work](#private--closed-source-projects) · [Technologies](#technologies) · [Activity](#personal-engineering-history)", "",
-        "[![Scheduled portfolio refresh](https://github.com/Skill-Aura-Official/Skill-Aura-Official/actions/workflows/refresh-profile.yml/badge.svg?event=schedule)](https://github.com/Skill-Aura-Official/Skill-Aura-Official/actions/workflows/refresh-profile.yml)", "",
-        "### Work at a glance", "",
-        "- **💻 Web products** · [SkillAura PathFinder AI](https://github.com/Skill-Aura-Official/SkillAura-Pathfinder) and [Innovathon](https://github.com/Skill-Aura-Official/Innovathon-Public)",
-        "- **🌱 Recent development work** · [WebGuide AI, TenderIQ and Tutor](#private--closed-source-projects)",
-        "- **🤖 Bots and communities** · [Anisha](https://github.com/Skill-Aura-Official/Anisha) and [Empire RPG](https://github.com/Skill-Aura-Official/EmpireRPG_Bot)",
-        "- **🧰 Developer tools and automation** · [Portfolio collection and attribution](METHODOLOGY.md)",
-        "- **🎥 Video systems and AI** · Contributions to E-Vision’s E-VMS, CAAMOO and ANPR workflows; [roles and team credits below](#private--closed-source-projects)",
-        "", "## Personal engineering history", "",
+    lines = ["# Activity breakdown", "", "[Back to profile](README.md#activity)", "",
         f"Snapshot {stamp:%d %b %Y, %H:%M UTC}. Coverage **{safe(coverage['status'])}**. Private coverage **{private_status}**.",
         "",
         "These are recorded GitHub events across retrievable history, not a measure of all development work. Project contributions above also include work confirmed by me that is not linked to my GitHub account in commit metadata.", "",
@@ -171,23 +158,12 @@ def render(data):
         lines.extend([f"<details><summary>{safe(year)}</summary>", "",
                       "| My activity | Public | Private |", "|---|---:|---:|"])
         for kind, label in METRICS:
+            if not sum(years[year][scope, kind] for scope in ("public", "private")):
+                continue
             lines.append(f"| {label} | {figure(repos,'public',kind,years[year]['public',kind])} | {figure(repos,'private',kind,years[year]['private',kind]) if private_available else 'Unknown'} |")
         lines.extend(["", "</details>", ""])
-    lines.extend(["</details>", "", "## Private / Closed-source Projects", "",
-                  "Development contributions across personal, team and customer work. Repositories remain private where applicable; links lead only to public pages. Ownership and lead credits are shown separately.", ""])
-    lines.extend(["**Choose a collection below.** Recent work is open; expand the other collections to browse every card.", ""])
-    by_name = {card[0]: card for card in CLOSED_SOURCE}
-    for index, (group, names) in enumerate(PORTFOLIO_GROUPS):
-        opened = " open" if index == 0 else ""
-        lines.extend([f'<details{opened}><summary><strong>{escape(group)}</strong> · {len(names)} projects</summary>', ""])
-        for name in names:
-            _, summary, attribution, url = by_name[name]
-            lines.extend([f'<a name="{card_key(name)}"></a>', "",
-                          card_picture("closed-" + card_key(name), name + ". " + attribution + ". " + summary, url), ""])
-        lines.extend(["</details>", ""])
-    lines.extend(["", "## Complete public projects", "",
-        "Every public repository in the current inventory is linked below, including forks and collaborations. Repository ownership does not imply sole authorship. Detailed commit counts stay in the [activity index](PUBLIC_PROJECTS.md).", ""])
-
+    lines.extend(["</details>", ""])
+    history = "\n".join(lines)
     directory = ["# Complete public project directory", "",
                  f"Reconciled {stamp:%d %b %Y, %H:%M UTC}. Every discovered public repository appears below, including repositories with no attributable activity found.", ""]
     groups = collections.defaultdict(list)
@@ -206,12 +182,10 @@ def render(data):
         groups[group].append(repo)
     for group in ("Owned projects", "Organization and professional work", "Forks and collaborations"):
         directory.extend(["## " + group, ""])
-        lines.extend([f'<details><summary><strong>{escape(group)}</strong> · {len(groups[group])} repositories</summary>', ""])
         for repo in sorted(groups[group], key=lambda r: r["full_name"].casefold()):
             name = repo["full_name"]
             if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", name):
                 raise ValueError("Unsafe public repository name")
-            lines.extend([card_picture("public-" + str(repo["id"]), name + ". " + project_summary(repo), "https://github.com/" + name), ""])
             records = per_repo[str(repo["id"])]
             counts = collections.Counter()
             for kind, _ in METRICS:
@@ -229,11 +203,6 @@ def render(data):
                 safe(project_summary(repo)), metadata, "",
                 f"{safe(repo['relationship'])}. {'Archived. ' if repo['archived'] else ''}{period}.",
                 "", " · ".join(f"{'Account-linked commits' if kind == 'commit' else label} **{counts[kind] if repo['scanned'] else ('≥' + str(counts[kind]) if counts[kind] else 'Unknown')}**" for kind, label in METRICS), ""])
-        lines.extend(["</details>", ""])
-    lines.extend(["[Open the full repository metrics and activity index](PUBLIC_PROJECTS.md)", "",
-                  "## Technologies", "",
-                  "Technologies verified in project source and configuration across my portfolio.", ""])
-    lines.extend(["\n\n".join(public_rows(data.get("technology_inventory"))), ""])
     directory.extend(["## Personal activity by month", "",
                       "| Month | Public commits | Private commits |",
                       "|---|---:|---:|"])
@@ -246,12 +215,67 @@ def render(data):
         monthly[row["date"][:7]][scope].add(sha)
     for month in sorted(monthly,reverse=True):
         directory.append(f"| {month} | {figure(repos,'public','commit',len(monthly[month]['public']))} | {figure(repos,'private','commit',len(monthly[month]['private']))} |")
-    # Put the work before the metrics; retain every section and generated record.
-    content = "\n".join(lines)
-    intro, rest = content.split("## Personal engineering history", 1)
-    history, portfolio = rest.split("## Private / Closed-source Projects", 1)
-    content = intro + "## Private / Closed-source Projects" + portfolio + "\n\n## Personal engineering history" + history
-    return content.rstrip() + "\n", "\n".join(directory)
+    template = (Path(__file__).resolve().parents[1] / "README.template.md").read_text(encoding="utf-8")
+    names = {repo["full_name"].casefold() for repo in repos.values() if repo.get("private") is False}
+    output = []
+    projects = 0
+    for line in template.splitlines():
+        local = re.findall(r"https://github\.com/(Skill-Aura-Official/[\w.-]+)", line)
+        if any(name.casefold() not in names for name in local):
+            continue
+        if any(name.endswith(("/buggu-queue", "/nyther-notes", "/ssb-antiflood")) for name in local):
+            projects += 1
+        output.append(line)
+    if projects != 3:
+        output = [line for line in output if not line.startswith("Three small libraries")]
+    snapshot = f"Recorded {stamp:%d %b %Y, %H:%M UTC} · {safe(coverage['status'])} coverage · Private records {private_status}"
+    result = "\n".join(output).replace("{{snapshot}}", snapshot).rstrip()+"\n"
+    return result, "\n".join(directory), history
+
+
+def render(data):
+    readme, directory, _ = render_pages(data)
+    return readme, directory
+
+
+def box(x,y,w,h,c,r=0):return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}"/>'
+def label(x,y,txt,size=16,color='#f6f7fc',weight=400,mono=False):
+ font='Consolas,monospace' if mono else 'Arial,sans-serif'
+ return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{color}" font-weight="{weight}">{e(str(txt))}</text>'
+def svg(w,h,title,body):
+ return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img"><title>{e(title)}</title>{body}</svg>'
+mint,peach,lav,blue,pink='#70e5c6','#ffc082','#c1adff','#87c8ff','#ffa4b3'
+dim='#c0cce0'
+def chart(m,totals,years):
+ w=360 if m else 840
+ h=(150+len(years)*106) if m else 192+len(years)*68
+ a=box(0,0,w,h,'#10192a',16)
+ for j,kind in enumerate(['Commits','PRs opened','Releases']):
+  x=(16+j*113) if m else 27+j*272
+  pub,prv=totals[kind]
+  a+=label(x,34,kind,14 if m else 17,dim)+label(x,74,pub+prv,32 if m else 38,[mint,lav,peach][j],700)
+  if not m:a+=label(x,103,f'{pub} public   /   {prv} private',16,dim)
+ a+=box(17,94 if m else 126,w-34,1,'#303a51')
+ y=124 if m else 159
+ a+=label(17 if m else 27,y,'Commits by year',16 if m else 19,'#f6f7fc',700)
+ for j,(tag,col) in enumerate([('Public',mint),('Private',lav)]):
+  x=(180 if m else 622)+j*(83 if m else 97)
+  a+=box(x,y-10,10,10,col,2)+label(x+16,y,tag,14 if m else 16,dim)
+ maxval=max([1]+[sum(a['Commits']) for a in years.values()])
+ for i,(yr,data) in enumerate(years.items()):
+  pub,prv=data['Commits'];count=pub+prv
+  y=(164+i*106) if m else 207+68*i
+  a+=label(17 if m else 27,y,yr,18,'#ffffff',700)
+  if m:a+=label(218,y,f'{count} commits',16,'#e1e6f3',700)
+  else:a+=label(723,y,f'{count} total',17,'#e1e6f3',700)
+  bw,x,yy=(326,17,y+12) if m else (580,109,y-13)
+  a+=box(x,yy,bw,12,'#29354a',4)
+  for value,color in [(pub,mint),(prv,lav)]:
+   width=bw*value/maxval
+   a+=box(round(x,2),yy,round(width,2),12,color,1);x+=width
+  xx,ty=(17,y+48) if m else (109,y+24)
+  a+=label(xx,ty,f'{pub} public',15,mint)+label(xx+94,ty,f'{prv} private',15,lav)+label(xx+201,ty,f"{sum(data['PRs opened'])} PRs",15,dim)
+ return svg(w,h,'Recorded GitHub activity, including public and private work',a)
 
 
 def svg_start(width, height, title):
@@ -360,6 +384,26 @@ def artwork(data):
         for mobile in (False, True):
             suffix = "-mobile" if mobile else ""
             result[f"assets/cards/{key}{suffix}.svg"] = portfolio_card(title, credit, description, mobile)
+    _, totals, years, _ = summarize(data)
+    def pairs(counts):
+        return {label: (counts["public", kind], counts["private", kind]) for kind, label in METRICS}
+    result["ACTIVITY.md"] = render_pages(data)[2].encode()
+    static = Path(__file__).resolve().parents[1] / "assets"
+    for key in ("hero2", "grid", "stack"):
+        for suffix in ("", "-mobile"):
+            filename = key + suffix + ".svg"
+            result["assets/" + filename] = (static / filename).read_bytes()
+    rows = public_rows(data.get("technology_inventory"))
+    if rows:
+        result["TOOLKIT.md"] = ("# Technology index\n\n[Back to profile](README.md#toolkit)\n\n" + "\n\n".join(rows)+"\n").encode()
+    else:
+        result["TOOLKIT.md"] = b"# Technology index\n\n[Back to profile](README.md#toolkit)\n\nNo current inventory available.\n"
+    for mobile in (False,True):
+        path = "assets/yearbook-mobile.svg" if mobile else "assets/yearbook.svg"
+        if any(r["private"] and r["scanned"] for r in data["repositories"]):
+            result[path] = chart(mobile,pairs(totals),{yr:pairs(years[yr]) for yr in sorted(years, reverse=True)}).encode()
+        else:
+            result[path] = graphic(data, mobile)
     return result
 
 
@@ -441,3 +485,9 @@ if __name__ == "__main__":
     args.output.mkdir(exist_ok=True, parents=True)
     (args.output / "README.md").write_text(readme, encoding="utf-8")
     (args.output / "PUBLIC_PROJECTS.md").write_text(directory, encoding="utf-8")
+    for name, body in artwork(data).items():
+        path = (args.output / name).resolve()
+        if not path.is_relative_to(args.output.resolve()):
+            raise ValueError("Invalid output path")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(body)

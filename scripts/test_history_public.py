@@ -29,6 +29,7 @@ class PublicHistoryTests(unittest.TestCase):
         all_images="".join(value.decode() for value in artwork(self.data).values())
         for secret in ("secret-client", "private-project", "secret-sha", "secret-branch", "secret-title"):
             self.assertNotIn(secret, readme + directory + all_images)
+        readme = artwork(self.data)["ACTIVITY.md"].decode()
         self.assertIn("| Commits | 1 | 1 |", readme)
         self.assertIn("| PRs opened | 0 | 1 |", readme)
         self.assertIn("2025", readme)
@@ -52,43 +53,46 @@ class PublicHistoryTests(unittest.TestCase):
 
     def test_introduction_reflects_multiple_work_areas(self):
         readme, _ = render(self.data)
-        self.assertIn("### Work at a glance", readme)
+        self.assertIn("## Telegram bots", readme)
+        self.assertIn("## E-Vision India", readme)
+        self.assertIn("## Web apps", readme)
         self.assertTrue(60 <= len(INTRODUCTION.split()) <= 100)
-        self.assertIn(INTRODUCTION, readme)
+        self.assertIn("**SkillAura**", readme)
 
     def test_closed_source_cards_are_explicit_approved_copy(self):
         self.data["repositories"][1]["description"] = "PRIVATE CUSTOMER DESCRIPTION"
         self.data["repositories"][1]["html_url"] = "https://github.com/secret-client/private-project"
         readme, directory = render(self.data)
-        section = readme.split("## Private / Closed-source Projects", 1)[1].split("## Complete public projects", 1)[0]
+        images = artwork(self.data)
         self.assertEqual(len(CLOSED_SOURCE), 13)
-        self.assertEqual(len([line for line in section.splitlines() if line.startswith('<a name="')]), 13)
+        from render_history import card_key
         for name, summary, attribution, url in CLOSED_SOURCE:
-            self.assertIn(name, section)
-            self.assertIn(summary, section)
-            self.assertIn(attribution, section)
-            if url:
-                self.assertIn(url, section)
+            for suffix in ("", "-mobile"):
+                path = "assets/cards/closed-" + card_key(name) + suffix + ".svg"
+                self.assertIn(path, images)
+                ET.fromstring(images[path])
+        self.assertNotIn("PRIVATE CUSTOMER DESCRIPTION", str(images))
         for private in ("PRIVATE CUSTOMER DESCRIPTION", "secret-client/private-project"):
             self.assertNotIn(private, readme + directory)
 
     def test_development_credit_and_readable_complete_directory_survive_regeneration(self):
         readme, directory = render(self.data)
-        self.assertIn("Riya Yadav owns and leads the project", readme)
+        self.assertIn("Riya Yadav owns and leads the project", readme.replace("**", ""))
         for name in ("WebGuide AI", "TenderIQ", "Tutor"):
             card = next(card for card in CLOSED_SOURCE if card[0] == name)
             self.assertIn("I contribute to its development.", card[1])
-        self.assertIn('href="https://github.com/Skill-Aura-Official/public"', readme)
+        self.assertIn('(https://github.com/Skill-Aura-Official/public)', directory)
         self.assertNotIn('src="assets/projects.svg"', readme)
-        self.assertLess(readme.index("## Private / Closed-source Projects"), readme.index("## Personal engineering history"))
-        self.assertIn("not a measure of all development work", readme)
+        self.assertLess(readme.index("## Telegram bots"), readme.index("## Activity"))
+        self.assertIn("not a measure of all development work", artwork(self.data)["ACTIVITY.md"].decode())
         self.assertIn("Skill-Aura-Official/public", directory)
 
     def test_all_cards_have_generated_desktop_mobile_assets_and_credits(self):
         readme, _ = render(self.data)
         images = artwork(self.data)
-        referenced = re.findall(r'(?:src|srcset)="(assets/cards/[^"]+)"', readme)
-        self.assertEqual(len(referenced), (len(CLOSED_SOURCE) + 1) * 2)
+        referenced = re.findall(r'(?:src|srcset)="(assets/[^"]+)"', readme)
+        self.assertEqual(len(referenced), 8)
+        self.assertEqual(len([k for k in images if k.startswith("assets/cards/")]), (len(CLOSED_SOURCE)+1)*2)
         for path in referenced:
             self.assertIn(path, images)
             ET.fromstring(images[path])
@@ -102,16 +106,28 @@ class PublicHistoryTests(unittest.TestCase):
         self.assertEqual(set(names), {card[0] for card in CLOSED_SOURCE})
         self.assertEqual(len(names), len(set(names)))
         readme, _ = render(self.data)
-        self.assertIn('<details open><summary><strong>Recent development', readme)
-        self.assertIn('event=schedule', readme)
+        self.assertIn("[Activity breakdown](ACTIVITY.md)", readme)
+        self.assertIn("[Public repository directory](PUBLIC_PROJECTS.md)", readme)
         self.assertNotIn('### WebGuide AI', readme)
         self.assertNotIn('](#webguide-ai)', readme)
-        self.assertIn('[WebGuide AI, TenderIQ and Tutor](#private--closed-source-projects)', readme)
+        self.assertIn("[Web](#web-apps)", readme)
         for name in ('assets/hero.svg', 'assets/hero-mobile.svg'):
             svg = artwork(self.data)[name]
             ET.fromstring(svg)
             self.assertIn(b'prefers-reduced-motion:reduce', svg)
             self.assertNotIn(b'<script', svg)
+
+    def test_visibility_changes_remove_project_links(self):
+        repo = self.data["repositories"][0]
+        for slug in ("buggu-queue", "ssb-antiflood", "nyther-notes"):
+            repo["full_name"] = "Skill-Aura-Official/" + slug
+            repo["private"] = False
+            self.assertIn(repo["full_name"], render(self.data)[0])
+            repo["private"] = True
+            self.assertNotIn(repo["full_name"], "".join(render(self.data)))
+        repo["private"] = None
+        with self.assertRaises(ValueError):
+            render(self.data)
 
     def test_sha_dedup_and_year_reconciliation(self):
         _, totals, years, _ = summarize(self.data)
@@ -129,7 +145,8 @@ class PublicHistoryTests(unittest.TestCase):
         self.data["repositories"][1]["scanned"] = False
         readme, _ = render(self.data)
         self.assertIn("Unavailable", readme)
-        self.assertIn("| Commits | 1 | Unknown |", readme)
+        self.assertIn("| Commits | 1 | Unknown |", artwork(self.data)["ACTIVITY.md"].decode())
+        self.assertIn(b"Unknown", artwork(self.data)["assets/yearbook.svg"])
         self.assertIn("Unknown", graphic(self.data).decode())
 
     def test_chart_combined_comments_does_not_hide_review_comment_gap(self):
