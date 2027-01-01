@@ -2,34 +2,26 @@
 
 [Back to profile](README.md#toolkit)
 
-## Languages
+**💻 Languages**<br>
+`Batchfile` `CSS` `Go` `HTML` `Java` `JavaScript` `PHP` `PowerShell` `Python` `Shell` `SQL` `TypeScript`
 
-Batchfile, CSS, Go, HTML, Java, JavaScript, PHP, PowerShell, Python, Shell, SQL, TypeScript
+**🎨 Frontend & UI**<br>
+`Bootstrap` `Framer Motion` `Lucide` `Next.js` `Radix UI` `React` `React Hook Form` `React Icons` `React Router` `Recharts` `Tailwind CSS` `TanStack Query` `Three.js` `Vite` `Zustand`
 
-## Frontend & UI
+**🔌 Backend & APIs**<br>
+`aiohttp` `Axios` `bcrypt` `Beautiful Soup` `Celery` `Django` `Express` `FastAPI` `Fastify` `Helmet` `HTTPX` `JWT` `Node.js` `OAuth` `OpenAPI` `Pydantic` `Python Cryptography` `Requests` `REST APIs` `Telegram Bot API` `Uvicorn` `WebSockets` `Zod`
 
-Bootstrap, Framer Motion, Lucide, Next.js, Radix UI, React, React Hook Form, React Icons, React Router, Recharts, Tailwind CSS, TanStack Query, Three.js, Vite, Zustand
+**🗄️ Databases & Storage**<br>
+`Alembic` `Drizzle ORM` `Firebase` `Microsoft Excel` `MongoDB` `MySQL` `PostgreSQL` `Redis` `SQLAlchemy` `SQLite` `Supabase`
 
-## Backend & APIs
+**🧠 AI, ML & Inference**<br>
+`llama.cpp` `NumPy` `Ollama` `ONNX Runtime` `OpenAI SDK` `OpenAI-compatible API` `Pillow` `Qwen` `YOLO` `YOLOX`
 
-aiohttp, Axios, bcrypt, Beautiful Soup, Celery, Django, Express, FastAPI, Fastify, Helmet, HTTPX, JWT, Node.js, OAuth, OpenAPI, Pydantic, Python Cryptography, Requests, REST APIs, Telegram Bot API, Uvicorn, WebSockets, Zod
+**🎥 Video & Camera Systems**<br>
+`FFmpeg` `HLS` `MediaMTX` `ONVIF` `OpenCV` `RTSP` `WebRTC`
 
-## Databases & Storage
+**📦 Infrastructure & Delivery**<br>
+`Docker` `Docker Compose` `GitHub Actions` `Nginx` `SSH` `systemd` `Tailscale`
 
-Alembic, Drizzle ORM, Firebase, Microsoft Excel, MongoDB, MySQL, PostgreSQL, Redis, SQLAlchemy, SQLite, Supabase
-
-## AI, ML & Inference
-
-llama.cpp, NumPy, Ollama, ONNX Runtime, OpenAI SDK, OpenAI-compatible API, Pillow, Qwen, YOLO, YOLOX
-
-## Video & Camera Systems
-
-FFmpeg, HLS, MediaMTX, ONVIF, OpenCV, RTSP, WebRTC
-
-## Infrastructure & Delivery
-
-Docker, Docker Compose, GitHub Actions, Nginx, SSH, systemd, Tailscale
-
-## Development & Testing
-
-ESLint, Git, Node.js test runner, npm, pip, Playwright, pytest, Python unittest, Testing Library, Vitest
+**🧪 Development & Testing**<br>
+`ESLint` `Git` `Node.js test runner` `npm` `pip` `Playwright` `pytest` `Python unittest` `Testing Library` `Vitest`

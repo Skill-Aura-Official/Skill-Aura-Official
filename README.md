@@ -67,7 +67,7 @@ Three small libraries you can run offline. Each comes with an example, a test su
 
 ## Activity
 
-Historical snapshot · 01 Jan 2027, 07:19 UTC · Partial coverage · Counts predate visibility changes
+Recorded 01 Jan 2027, 15:54 UTC · PARTIAL coverage · Private records Partial
 
 <picture><source media="(max-width: 680px)" srcset="assets/yearbook-mobile.svg"><img src="assets/yearbook.svg" alt="Recorded commits, pull requests and releases. Open activity breakdown for text counts." width="100%"></picture>
 
